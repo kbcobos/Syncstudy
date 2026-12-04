@@ -1,13 +1,24 @@
 import { useState } from 'react'
-import { members, deliverables } from './data/mock'
+import { members, deliverables as initialDeliverables } from './data/mock'
+import type { Deliverable } from './types'
 import WeekGrid from './components/WeekGrid'
 import RiskBoard from './components/RiskBoard'
+import DeliverableBoard from './components/DeliverableBoard'
 import { DAYS, findCommonFreeSlots, bestSlot } from './utils/availability'
 import { TODAY } from './utils/risk'
 
 function App() {
   const [today, setToday] = useState(TODAY)
+  const [items, setItems] = useState<Deliverable[]>(initialDeliverables)
   const best = bestSlot(findCommonFreeSlots(members))
+
+  function changeStatus(id: string, status: Deliverable['status']) {
+    setItems((prev) => prev.map((d) => (d.id === id ? { ...d, status } : d)))
+  }
+
+  function addDeliverable(d: Deliverable) {
+    setItems((prev) => [...prev, d])
+  }
 
   return (
     <div className="min-h-screen bg-slate-900 p-8 text-white">
@@ -40,19 +51,38 @@ function App() {
       </p>
       <WeekGrid members={members} />
 
+      <h2 className="mt-10 mb-3 text-xl font-semibold">Micro-entregas</h2>
+      <DeliverableBoard
+        members={members}
+        deliverables={items}
+        onChangeStatus={changeStatus}
+        onAdd={addDeliverable}
+      />
+
       <div className="mt-10 mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-semibold">Semáforo de riesgo</h2>
-        <label className="text-sm text-slate-400">
-          Simular fecha de hoy:{' '}
-          <input
-            type="date"
-            value={today}
-            onChange={(e) => setToday(e.target.value)}
-            className="rounded bg-slate-800 px-2 py-1 text-white"
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="text-sm text-slate-400">
+            Simular fecha de hoy:{' '}
+            <input
+              type="date"
+              value={today}
+              onChange={(e) => setToday(e.target.value)}
+              className="rounded bg-slate-800 px-2 py-1 text-white"
+            />
+          </label>
+          <button
+            onClick={() => {
+              setItems(initialDeliverables)
+              setToday(TODAY)
+            }}
+            className="rounded bg-slate-700 px-3 py-1 text-sm hover:bg-slate-600"
+          >
+            Restablecer demo
+          </button>
+        </div>
       </div>
-      <RiskBoard members={members} deliverables={deliverables} today={today} />
+      <RiskBoard members={members} deliverables={items} today={today} />
     </div>
   )
 }
