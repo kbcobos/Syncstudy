@@ -1,10 +1,13 @@
-import { members } from './data/mock'
+import { useState } from 'react'
+import { members, deliverables } from './data/mock'
 import WeekGrid from './components/WeekGrid'
+import RiskBoard from './components/RiskBoard'
 import { DAYS, findCommonFreeSlots, bestSlot } from './utils/availability'
+import { TODAY } from './utils/risk'
 
 function App() {
-  const slots = findCommonFreeSlots(members)
-  const best = bestSlot(slots)
+  const [today, setToday] = useState(TODAY)
+  const best = bestSlot(findCommonFreeSlots(members))
 
   return (
     <div className="min-h-screen bg-slate-900 p-8 text-white">
@@ -36,6 +39,20 @@ function App() {
         Los puntos de color indican quién está ocupado. Las celdas verdes son horarios libres para todo el grupo.
       </p>
       <WeekGrid members={members} />
+
+      <div className="mt-10 mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold">Semáforo de riesgo</h2>
+        <label className="text-sm text-slate-400">
+          Simular fecha de hoy:{' '}
+          <input
+            type="date"
+            value={today}
+            onChange={(e) => setToday(e.target.value)}
+            className="rounded bg-slate-800 px-2 py-1 text-white"
+          />
+        </label>
+      </div>
+      <RiskBoard members={members} deliverables={deliverables} today={today} />
     </div>
   )
 }

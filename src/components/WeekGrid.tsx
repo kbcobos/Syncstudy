@@ -1,5 +1,6 @@
 import type { Member } from '../types'
 import { DAYS, START_HOUR, END_HOUR, busyMembersAt } from '../utils/availability'
+import { Fragment } from 'react'
 
 type Props = { members: Member[] }
 
@@ -19,7 +20,7 @@ export default function WeekGrid({ members }: Props) {
       ))}
 
       {hours.map((h) => (
-        <>
+        <Fragment key={h}>
           <div key={`h-${h}`} className="pr-2 text-right text-slate-400">
             {h}:00
           </div>
@@ -44,7 +45,7 @@ export default function WeekGrid({ members }: Props) {
               </div>
             )
           })}
-        </>
+        </Fragment>
       ))}
     </div>
   )
