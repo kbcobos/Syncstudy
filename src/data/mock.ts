@@ -1,4 +1,4 @@
-import type { Member, Deliverable } from '../types'
+import type { Member, Deliverable, Contribution } from '../types'
 
 export const members: Member[] = [
   {
@@ -52,4 +52,11 @@ export const deliverables: Deliverable[] = [
   { id: 'd2', title: 'Diseño del prototipo', assigneeId: 'm2', dueDate: '2026-12-10', status: 'en-curso' },
   { id: 'd3', title: 'Plan financiero', assigneeId: 'm3', dueDate: '2026-12-12', status: 'en-curso' },
   { id: 'd4', title: 'Presentación final', assigneeId: 'm4', dueDate: '2026-12-15', status: 'pendiente' },
+]
+
+export const contributions: Contribution[] = [
+  { memberId: 'm1', commits: 34, tasksDone: 8, meetings: 6 },
+  { memberId: 'm2', commits: 28, tasksDone: 7, meetings: 6 },
+  { memberId: 'm3', commits: 22, tasksDone: 5, meetings: 5 },
+  { memberId: 'm4', commits: 4, tasksDone: 1, meetings: 2 },
 ]

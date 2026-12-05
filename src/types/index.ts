@@ -19,3 +19,10 @@ export type Deliverable = {
   dueDate: string
   status: 'pendiente' | 'en-curso' | 'hecho'
 }
+
+export type Contribution = {
+  memberId: string
+  commits: number
+  tasksDone: number
+  meetings: number
+}

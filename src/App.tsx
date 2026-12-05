@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { members, deliverables as initialDeliverables } from './data/mock'
+import { members, deliverables as initialDeliverables, contributions } from './data/mock'
 import type { Deliverable } from './types'
 import WeekGrid from './components/WeekGrid'
 import RiskBoard from './components/RiskBoard'
 import DeliverableBoard from './components/DeliverableBoard'
+import ContributionReport from './components/ContributionReport'
 import { DAYS, findCommonFreeSlots, bestSlot } from './utils/availability'
 import { TODAY } from './utils/risk'
 
@@ -83,6 +84,8 @@ function App() {
         </div>
       </div>
       <RiskBoard members={members} deliverables={items} today={today} />
+      <h2 className="mt-10 mb-3 text-xl font-semibold">Reporte de contribución</h2>
+      <ContributionReport members={members} contributions={contributions} />
     </div>
   )
 }
