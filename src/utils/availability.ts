@@ -39,3 +39,19 @@ export function bestSlot(slots: FreeSlot[], minHours = 2): FreeSlot | null {
   valid.sort((a, b) => b.end - b.start - (a.end - a.start))
   return valid[0] ?? null
 }
+
+export function topSlots(
+  slots: FreeSlot[],
+  count = 3,
+  minHours = 2,
+  maxHours = 3
+): FreeSlot[] {
+  return slots
+    .filter((s) => s.end - s.start >= minHours)
+    .map((s) => ({ ...s, end: Math.min(s.end, s.start + maxHours) }))
+    .sort(
+      (a, b) =>
+        b.end - b.start - (a.end - a.start) || a.day - b.day || a.start - b.start
+    )
+    .slice(0, count)
+}

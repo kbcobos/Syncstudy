@@ -5,13 +5,13 @@ import WeekGrid from './components/WeekGrid'
 import RiskBoard from './components/RiskBoard'
 import DeliverableBoard from './components/DeliverableBoard'
 import ContributionReport from './components/ContributionReport'
-import { DAYS, findCommonFreeSlots, bestSlot } from './utils/availability'
+import { DAYS, findCommonFreeSlots, topSlots } from './utils/availability'
 import { TODAY } from './utils/risk'
 
 function App() {
   const [today, setToday] = useState(TODAY)
   const [items, setItems] = useState<Deliverable[]>(initialDeliverables)
-  const best = bestSlot(findCommonFreeSlots(members))
+  const suggestions = topSlots(findCommonFreeSlots(members))
 
   function changeStatus(id: string, status: Deliverable['status']) {
     setItems((prev) => prev.map((d) => (d.id === id ? { ...d, status } : d)))
@@ -34,13 +34,22 @@ function App() {
           </span>
         ))}
       </div>
-
+      
       <div className="mt-6 rounded-lg border border-green-400 bg-green-500/10 p-4">
-        {best ? (
-          <p>
-            Mejor horario para reunirse: <strong>{DAYS[best.day]}</strong> de{' '}
-            <strong>{best.start}:00</strong> a <strong>{best.end}:00</strong>
-          </p>
+        <p className="mb-2 font-semibold">Horarios sugeridos para reunirse</p>
+        {suggestions.length > 0 ? (
+          <ul className="space-y-1">
+            {suggestions.map((s, i) => (
+              <li key={`${s.day}-${s.start}`}>
+                {i === 0 && (
+                  <span className="mr-2 rounded bg-green-500 px-2 py-0.5 text-xs font-bold text-slate-900">
+                    Mejor opción
+                  </span>
+                )}
+                <strong>{DAYS[s.day]}</strong> de {s.start}:00 a {s.end}:00
+              </li>
+            ))}
+          </ul>
         ) : (
           <p>No hay huecos libres en común esta semana.</p>
         )}

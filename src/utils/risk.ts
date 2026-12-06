@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, isWithinInterval, parseISO, subDays } from 'date-fns'
+import { differenceInCalendarDays, isWithinInterval, max, parseISO, subDays } from 'date-fns'
 import type { Deliverable, Member } from '../types'
 
 export const TODAY = '2026-12-03'
@@ -12,9 +12,10 @@ export type RiskResult = {
 }
 
 // Cuántos integrantes tienen parcial en los 7 días previos a la entrega
-export function membersWithExamBefore(members: Member[], dueDate: string): number {
+export function membersWithExamBefore(members: Member[], dueDate: string, today: string): number {
   const due = parseISO(dueDate)
-  const interval = { start: subDays(due, 7), end: due }
+  const start = max([subDays(due, 7), parseISO(today)])
+  const interval = { start, end: due }
   return members.filter((m) =>
     m.examDates.some((d) => isWithinInterval(parseISO(d), interval))
   ).length
@@ -48,7 +49,7 @@ export function assessRisk(d: Deliverable, members: Member[], today: string = TO
     reasons.push(`Quedan ${daysLeft} días`)
   }
 
-  const withExam = membersWithExamBefore(members, d.dueDate)
+  const withExam = membersWithExamBefore(members, d.dueDate, today)
   const ratio = withExam / members.length
   if (ratio >= 0.5) {
     points += 2
