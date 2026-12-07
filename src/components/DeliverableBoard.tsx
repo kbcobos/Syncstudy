@@ -62,7 +62,7 @@ export default function DeliverableBoard({ members, deliverables, onChangeStatus
           onChange={(e) => setDueDate(e.target.value)}
           className="rounded bg-slate-800 px-2 py-2 text-white"
         />
-        <button type="submit" className="rounded bg-green-500 px-4 py-2 font-semibold text-slate-900 hover:bg-green-400">
+        <button type="submit" className="rounded bg-green-500 px-4 py-2 font-semibold text-brand-navy hover:bg-green-400">
           Agregar
         </button>
       </form>

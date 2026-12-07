@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0b2a52;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Modo claro: se invierte la paleta de grises y se oscurecen los acentos */
+html.light {
+  --color-white: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #64748b;
+  --color-slate-500: #64748b;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #ffffff;
+  --color-slate-900: #f1f5f9;
+  --color-green-400: #15803d;
+  --color-yellow-300: #a16207;
+  --color-yellow-400: #ca8a04;
+  --color-red-400: #b91c1c;
+}
+
+/* Textos y tooltip de los gráficos de Recharts siguen el tema */
+.recharts-text {
+  fill: var(--color-slate-200);
+}
+.recharts-default-tooltip {
+  background-color: var(--color-slate-900) !important;
+  border-color: var(--color-slate-700) !important;
+}
