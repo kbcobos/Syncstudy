@@ -43,21 +43,16 @@ function App() {
   return (
     <div id="top" className="min-h-screen bg-slate-900 text-white">
       <Header theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-
-      <main className="mx-auto max-w-6xl p-8">
-        <h1 className="text-3xl font-bold text-green-400">Tus trabajos grupales, bajo control.</h1>
-        <p className="mt-1 text-slate-400">Demo con datos simulados.</p>
-
-        <div className="mt-6 flex flex-wrap gap-4">
-          {members.map((m) => (
-            <span key={m.id} className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full" style={{ backgroundColor: m.color }} />
-              {m.name}
-            </span>
-          ))}
+        <main className="mx-auto max-w-6xl p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <img src="/logo.png" alt="" className="h-28 w-28 rounded-2xl shadow-lg" />
+          <div>
+            <h1 className="text-3xl font-bold text-green-400">Tus trabajos grupales, bajo control.</h1>
+            <p className="mt-1 text-slate-400">Demo con datos simulados.</p>
+          </div>
         </div>
 
-        <section id="agenda" className="scroll-mt-20">
+        <section id="agenda" className="scroll-mt-24">
           <div className="mt-6 rounded-lg border border-green-400 bg-green-500/10 p-4">
             <p className="mb-2 font-semibold">Horarios sugeridos para reunirse</p>
             {suggestions.length > 0 ? (
@@ -86,7 +81,7 @@ function App() {
           <WeekGrid members={members} />
         </section>
 
-        <section id="entregas" className="scroll-mt-20">
+        <section id="entregas" className="scroll-mt-24">
           <h2 className="mt-10 mb-3 text-xl font-semibold">Micro-entregas</h2>
           <DeliverableBoard
             members={members}
@@ -96,7 +91,7 @@ function App() {
           />
         </section>
 
-        <section id="riesgo" className="scroll-mt-20">
+        <section id="riesgo" className="scroll-mt-24">
           <div className="mt-10 mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Semáforo de riesgo</h2>
             <div className="flex flex-wrap items-center gap-3">
@@ -123,9 +118,9 @@ function App() {
           <RiskBoard members={members} deliverables={items} today={today} />
         </section>
 
-        <section id="aporte" className="scroll-mt-20">
+        <section id="aporte" className="scroll-mt-24">
           <h2 className="mt-10 mb-3 text-xl font-semibold">Reporte de contribución</h2>
-          <ContributionReport members={members} contributions={contributions} />
+          <ContributionReport members={members} contributions={contributions} theme={theme} />
         </section>
       </main>
     </div>

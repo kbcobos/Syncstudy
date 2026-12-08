@@ -2,12 +2,17 @@ import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YA
 import type { Contribution, Member } from '../types'
 import { buildReport, WEIGHTS } from '../utils/contribution'
 
-type Props = { members: Member[]; contributions: Contribution[] }
+type Props = { members: Member[]; contributions: Contribution[]; theme: 'dark' | 'light' }
 
-export default function ContributionReport({ members, contributions }: Props) {
-  const rows = buildReport(members, contributions)
+export default function ContributionReport({ members, contributions, theme }: Props) {
+const rows = buildReport(members, contributions)
   const chartData = rows.map((r) => ({ name: r.member.name, share: r.share, color: r.member.color }))
   const lowOnes = rows.filter((r) => r.low)
+  
+  const text = theme === 'dark' ? '#e2e8f0' : '#1e293b'
+  const muted = theme === 'dark' ? '#94a3b8' : '#475569'
+  const tooltipBg = theme === 'dark' ? '#0f172a' : '#ffffff'
+  const tooltipBorder = theme === 'dark' ? '#334155' : '#cbd5e1'
 
   return (
     <div>
@@ -24,23 +29,20 @@ export default function ContributionReport({ members, contributions }: Props) {
         <div className="h-60">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 40 }}>
-              <XAxis type="number" domain={[0, 100]} tick={{ fill: '#94a3b8' }} unit="%" />
-              <YAxis type="category" dataKey="name" width={70} tick={{ fill: '#e2e8f0' }} />
+              <XAxis type="number" domain={[0, 100]} tick={{ fill: muted }} unit="%" />
+              <YAxis type="category" dataKey="name" width={70} tick={{ fill: text }} />
               <Tooltip
                 formatter={(v) => `${v}%`}
-                contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155' }}
-                cursor={{ fill: 'rgba(148,163,184,0.1)' }}
+                contentStyle={{ backgroundColor: tooltipBg, border: `1px solid ${tooltipBorder}` }}
+                itemStyle={{ color: text }}
+                labelStyle={{ color: text }}
+                cursor={{ fill: 'rgba(148,163,184,0.15)' }}
               />
               <Bar dataKey="share" radius={[0, 4, 4, 0]}>
                 {chartData.map((d) => (
                   <Cell key={d.name} fill={d.color} />
                 ))}
-                <LabelList
-                  dataKey="share"
-                  position="right"
-                  formatter={(v) => `${v}%`}
-                  fill="#e2e8f0"
-                />
+                <LabelList dataKey="share" position="right" formatter={(v) => `${v}%`} fill={text} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>

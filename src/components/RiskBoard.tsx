@@ -18,11 +18,11 @@ export default function RiskBoard({ members, deliverables, today }: Props) {
   return (
     <div>
       <div className="mb-4 flex items-center gap-4">
-        <div className="flex flex-col gap-1 rounded-lg bg-slate-800 p-2">
+        <div className="flex flex-col gap-1 rounded-lg bg-brand-navy p-2">
           {(['rojo', 'amarillo', 'verde'] as RiskLevel[]).map((lvl) => (
             <span
               key={lvl}
-              className={`h-4 w-4 rounded-full ${STYLES[lvl].dot} ${lvl === overall ? '' : 'opacity-20'}`}
+              className={`h-4 w-4 rounded-full ${STYLES[lvl].dot} ${lvl === overall ? '' : 'opacity-25'}`}
             />
           ))}
         </div>

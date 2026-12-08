@@ -31,9 +31,9 @@ export default function WeekGrid({ members }: Props) {
               <div
                 key={`${day}-${h}`}
                 className={`flex h-8 items-center justify-center gap-1 rounded ${
-                  allFree ? 'bg-green-500/30 ring-1 ring-green-400' : 'bg-slate-800'
+                  allFree ? 'cell-free' : 'cell-busy'
                 }`}
-              >
+                >
                 {busy.map((m) => (
                   <span
                     key={m.id}

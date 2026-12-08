@@ -25,11 +25,18 @@ html.light {
   --color-red-400: #b91c1c;
 }
 
-/* Textos y tooltip de los gráficos de Recharts siguen el tema */
-.recharts-text {
-  fill: var(--color-slate-200);
+/* Celdas de la grilla semanal */
+.cell-busy {
+  background-color: var(--color-slate-800);
 }
-.recharts-default-tooltip {
-  background-color: var(--color-slate-900) !important;
-  border-color: var(--color-slate-700) !important;
+.cell-free {
+  background-color: rgb(34 197 94 / 0.3);
+  box-shadow: 0 0 0 1px #4ade80;
+}
+html.light .cell-busy {
+  background-color: #e2e8f0;
+}
+html.light .cell-free {
+  background-color: #86efac;
+  box-shadow: 0 0 0 1px #15803d;
 }
