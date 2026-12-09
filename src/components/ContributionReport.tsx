@@ -5,10 +5,10 @@ import { buildReport, WEIGHTS } from '../utils/contribution'
 type Props = { members: Member[]; contributions: Contribution[]; theme: 'dark' | 'light' }
 
 export default function ContributionReport({ members, contributions, theme }: Props) {
-const rows = buildReport(members, contributions)
+  const rows = buildReport(members, contributions)
   const chartData = rows.map((r) => ({ name: r.member.name, share: r.share, color: r.member.color }))
   const lowOnes = rows.filter((r) => r.low)
-  
+
   const text = theme === 'dark' ? '#e2e8f0' : '#1e293b'
   const muted = theme === 'dark' ? '#94a3b8' : '#475569'
   const tooltipBg = theme === 'dark' ? '#0f172a' : '#ffffff'

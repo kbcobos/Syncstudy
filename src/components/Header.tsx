@@ -13,10 +13,14 @@ const LINKS = [
 export default function Header({ theme, onToggleTheme }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-[#ffffff22] bg-brand-navy text-[#ffffff] shadow-lg">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-8 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
         <a href="#top" className="flex items-center gap-3">
-          <img src="/logo.png" alt="Logo de SyncStudy" className="h-9 w-9 rounded" />
-          <span className="text-lg font-bold">SyncStudy</span>
+          <img
+            src="/logo.png"
+            alt="Logo de SyncStudy"
+            className="h-12 w-12 rounded-lg object-contain"
+          />
+          <span className="text-xl font-bold">SyncStudy</span>
         </a>
 
         <nav className="hidden gap-6 text-sm sm:flex">

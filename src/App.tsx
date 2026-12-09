@@ -43,9 +43,9 @@ function App() {
   return (
     <div id="top" className="min-h-screen bg-slate-900 text-white">
       <Header theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-        <main className="mx-auto max-w-6xl p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <img src="/logo.png" alt="" className="h-28 w-28 rounded-2xl shadow-lg" />
+      <main className="mx-auto max-w-6xl p-4 sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <img src="/logo.png" alt="" className="h-28 w-28 rounded-2xl shadow-lg" />
           <div>
             <h1 className="text-3xl font-bold text-green-400">Tus trabajos grupales, bajo control.</h1>
             <p className="mt-1 text-slate-400">Demo con datos simulados.</p>
