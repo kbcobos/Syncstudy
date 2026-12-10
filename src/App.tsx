@@ -78,6 +78,7 @@ function App() {
             Los puntos de color indican quién está ocupado. Las celdas verdes son horarios libres
             para todo el grupo.
           </p>
+          <p className="mb-2 text-xs text-slate-400 sm:hidden">Deslizá la grilla para ver todos los días →</p>
           <WeekGrid members={members} />
         </section>
 

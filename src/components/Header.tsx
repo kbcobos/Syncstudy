@@ -38,6 +38,14 @@ export default function Header({ theme, onToggleTheme }: Props) {
           {theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
         </button>
       </div>
+      
+      <nav className="flex gap-5 overflow-x-auto px-4 pb-3 text-sm sm:hidden">
+        {LINKS.map((l) => (
+          <a key={l.href} href={l.href} className="whitespace-nowrap text-[#cbd5e1] hover:text-[#4ade80]">
+            {l.label}
+          </a>
+        ))}
+      </nav>
     </header>
   )
 }
